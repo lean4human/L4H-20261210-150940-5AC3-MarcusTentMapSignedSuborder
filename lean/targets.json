@@ -24,6 +24,30 @@
           "value": "它把一族有理数帐篷映射轨道的首次返回，化为二的幂首次模分母同余于正负一的问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 seed lies outside the unit interval. At n = 1 the seed 2/3 is fixed and 2 is congruent to minus one modulo 3, giving period one.",
+        "correspondence": {
+          "conclusion": "The actual least positive return time equals the least positive signed modular exponent. The target represents that equality using IsLeast applied to Function.minimalPeriod.",
+          "correspondence": "On the natural numerators 0 ≤ k ≤ N, division by N intertwines the branch map with the tent map and is injective, so it preserves the complete sets of return times.",
+          "definitions": "The real tent map is 1 minus the absolute value of 2x minus 1. The two numerator branches and the residue 2n for minus one account for the Lean definitions.",
+          "hypotheses": "For every n > 0 the denominator N = 2n+1 is positive and odd and the seed lies in the unit interval. Lean assumes precisely positivity of the natural index.",
+          "reviewer": "site-review-az8_EdywVl-CYRSHEENv5JgRKZV4tbcSoWRBG-Gmy6Q",
+          "scope": "The review covers the Marcus tent-map assertion for all positive indices. The original comment states the conjecture, while the frozen registration cites a later complete formal proof. Other comments concern separate maps or conjectures.",
+          "source_statement": "OEIS A003558 NAME defines the least positive signed congruence exponent. Marcus’s 16 July 2025 COMMENTS entry predicts it is the length of the tent-map cycle starting at 2/(2n+1)."
+        },
+        "dependencies": "The frozen target imports Mathlib.FieldTheory.Finite.Basic and defines its own numerator map. The equivalent interval model is checked directly from the two branches.",
+        "domains": "The original iteration is on [0,1] in the reals with a rational seed. The Lean iteration is on natural numerators, and its relevant orbit stays within [0,N].",
+        "evidence": {
+          "audit_sha256": "9bb7c9c99d5fbf50411203c2c2936473ac64c65fbeb103d6fc4aeaf808d70d6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51cb92433283f72616a75ea636aea704cf0de6c1252620d15c6b8df8c1340d8a"
+        },
+        "nonvacuity": "All positive n are admitted, their numerators start within [0,N], and a positive signed modular exponent exists because 2 is a unit modulo the odd denominator.",
+        "preparer": "site-publication-9b131a0739af374adcbb47a1342def91748582ce",
+        "reviewer": "site-review-az8_EdywVl-CYRSHEENv5JgRKZV4tbcSoWRBG-Gmy6Q",
+        "source_sha256": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9",
+        "target_digest": "c28edac2437e6ee90ac899c6f01ce4258d064d073f0d3a67733d9fec48c2e0e8"
+      },
       "source": {
         "authors": [
           "Michel Marcus"
@@ -34,7 +58,7 @@
         "revision": "9b131a0739af374adcbb47a1342def91748582ce",
         "sha256": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c28edac2437e6ee90ac899c6f01ce4258d064d073f0d3a67733d9fec48c2e0e8"
     }
   }

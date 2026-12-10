@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ is a positive integer. The tent map acts on $[0,1]$ and the initial point is $2/(2n+1)$.",
+      "id": "positive-index-and-seed",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    IsLeast {m : ℕ | 0 < m ∧ (2 ^ m ≡ 1 [MOD 2 * n + 1] ∨\n      2 ^ m ≡ 2 * n [MOD 2 * n + 1])}\n      (Function.minimalPeriod (marcusTentNumerator (2 * n + 1)) 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean statement uses the numerator map $T_N(k)=2k$ when $2k\\le N$ and $T_N(k)=2N-2k$ when $2k>N$. On $0\\le k\\le N$ we have $T(k/N)=T_N(k)/N$, so the orbit of $2/N$ has the same return times as the numerator orbit starting at $2$.",
+      "id": "invariant-numerator-model",
+      "lean_fragment": "def marcusTentNumerator (N k : ℕ) : ℕ :=\n  if 2 * k ≤ N then 2 * k else 2 * N - 2 * k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $a(n)$ is the least positive integer $m$ such that $2^m\\equiv\\pm1\\pmod{N}$.",
+      "id": "signed-suborder",
+      "lean_fragment": "    IsLeast {m : ℕ | 0 < m ∧ (2 ^ m ≡ 1 [MOD 2 * n + 1] ∨\n      2 ^ m ≡ 2 * n [MOD 2 * n + 1])}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, put $N=2n+1$ and let $T(x)=1-|2x-1|$ on $[0,1]$. Prove that the orbit starting at $2/N$ is periodic with least positive period $a(n)$, where $a(n)$ is the least positive integer $m$ such that $2^m\\equiv\\pm1\\pmod{N}$.",
+      "id": "least-positive-period",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    IsLeast {m : ℕ | 0 < m ∧ (2 ^ m ≡ 1 [MOD 2 * n + 1] ∨\n      2 ^ m ≡ 2 * n [MOD 2 * n + 1])}\n      (Function.minimalPeriod (marcusTentNumerator (2 * n + 1)) 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b131a0739af374adcbb47a1342def91748582ce",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the exact least period for every positive index using an invariant natural numerator orbit that has the same return times as the real orbit.",
+      "credit": "Michel Marcus proposed this tent-map formulation in his 16 July 2025 OEIS A003558 comment. Jonathan Skowera recorded an equivalent folded recurrence in 2013, citing Schick. The fixed Trureturing declaration gives a complete proof of the numerator target.",
+      "motivation": "The tent map folds doubling into the unit interval. The conjecture relates an exact return time of its rational orbit to the first signed modular return of a power of two.",
+      "statement": "For every positive integer $n$, put $N=2n+1$ and let $T(x)=1-|2x-1|$ on $[0,1]$. Prove that the orbit starting at $2/N$ is periodic with least positive period $a(n)$, where $a(n)$ is the least positive integer $m$ such that $2^m\\equiv\\pm1\\pmod{N}$.\n\nThe Lean statement uses the numerator map $T_N(k)=2k$ when $2k\\le N$ and $T_N(k)=2N-2k$ when $2k>N$. On $0\\le k\\le N$ we have $T(k/N)=T_N(k)/N$, so the orbit of $2/N$ has the same return times as the numerator orbit starting at $2$. The natural-number congruence represents $-1$ by $2n$.",
+      "title": "Marcus’s conjecture on tent-map periods and the signed suborder of two"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个正整数指标刻画最小正周期。用不变区间上的自然数分子轨道形式化后，除以固定分母便保持全部返回时刻。",
+      "credit": "Michel Marcus 在 2025 年 7 月 16 日的 OEIS A003558 评论中提出帐篷映射表述。Jonathan Skowera 于 2013 年记下等价的折叠递推并引用 Schick。固定的 Trureturing 声明给出分子命题的完整证明。",
+      "motivation": "帐篷映射把倍增折回单位区间。该猜想把一族有理轨道的精确返回时刻与二的幂首次模分母同余于正负一联系起来。",
+      "statement": "对每个正整数 $n$，令 $N=2n+1$，并在 $[0,1]$ 上定义帐篷映射 $T(x)=1-|2x-1|$。证明从 $2/N$ 出发的轨道是周期的，其最小正周期恰为 $a(n)$，其中 $a(n)$ 是满足 $2^m\\equiv\\pm1\\pmod{N}$ 的最小正整数 $m$。\n\nLean 陈述采用分子映射 $T_N$。若 $2k\\le N$，则 $T_N(k)=2k$，若 $2k>N$，则 $T_N(k)=2N-2k$。当 $0\\le k\\le N$ 时，$T(k/N)=T_N(k)/N$，所以从 $2/N$ 出发的轨道与从分子 $2$ 出发的轨道有相同的返回时刻。在自然数同余中，用 $2n$ 表示 $-1$ 的剩余类。",
+      "title": "Marcus 关于帐篷映射周期与二的带符号子阶的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150940-5AC3-MarcusTentMapSignedSuborder",
+  "review_scope": {
+    "boundary_cases": "The n = 0 seed lies outside the unit interval. At n = 1 the seed 2/3 is fixed and 2 is congruent to minus one modulo 3, giving period one.",
+    "correspondence": {
+      "conclusion": "The actual least positive return time equals the least positive signed modular exponent. The target represents that equality using IsLeast applied to Function.minimalPeriod.",
+      "correspondence": "On the natural numerators 0 ≤ k ≤ N, division by N intertwines the branch map with the tent map and is injective, so it preserves the complete sets of return times.",
+      "definitions": "The real tent map is 1 minus the absolute value of 2x minus 1. The two numerator branches and the residue 2n for minus one account for the Lean definitions.",
+      "hypotheses": "For every n > 0 the denominator N = 2n+1 is positive and odd and the seed lies in the unit interval. Lean assumes precisely positivity of the natural index.",
+      "reviewer": "site-review-az8_EdywVl-CYRSHEENv5JgRKZV4tbcSoWRBG-Gmy6Q",
+      "scope": "The review covers the Marcus tent-map assertion for all positive indices. The original comment states the conjecture, while the frozen registration cites a later complete formal proof. Other comments concern separate maps or conjectures.",
+      "source_statement": "OEIS A003558 NAME defines the least positive signed congruence exponent. Marcus’s 16 July 2025 COMMENTS entry predicts it is the length of the tent-map cycle starting at 2/(2n+1)."
+    },
+    "dependencies": "The frozen target imports Mathlib.FieldTheory.Finite.Basic and defines its own numerator map. The equivalent interval model is checked directly from the two branches.",
+    "domains": "The original iteration is on [0,1] in the reals with a rational seed. The Lean iteration is on natural numerators, and its relevant orbit stays within [0,N].",
+    "nonvacuity": "All positive n are admitted, their numerators start within [0,N], and a positive signed modular exponent exists because 2 is a unit modulo the odd denominator.",
+    "preparer": "site-publication-9b131a0739af374adcbb47a1342def91748582ce",
+    "reviewer": "site-review-az8_EdywVl-CYRSHEENv5JgRKZV4tbcSoWRBG-Gmy6Q",
+    "source_sha256": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9",
+    "target_digest": "c28edac2437e6ee90ac899c6f01ce4258d064d073f0d3a67733d9fec48c2e0e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Marcus"
+    ],
+    "locator": "A003558, COMMENTS, Michel Marcus, 16 July 2025, beginning “It appears that a(n) is the length of the cycle”. The entry title defines the signed suborder and OFFSET gives 0,3.",
+    "path": "README.md",
+    "prior_credit": "Michel Marcus proposed the tent-map formulation in his 16 July 2025 OEIS comment. Jonathan Skowera recorded an equivalent folded recurrence in 2013, citing Carl Schick, p. 4. The cited TrureTuring theorem proves the least-period characterization for every positive index in the natural numerator model.",
+    "revision": "9b131a0739af374adcbb47a1342def91748582ce",
+    "sha256": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9"
+  },
+  "source_digest": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9",
+  "sources": {
+    "README.md": {
+      "sha256": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.Basic\n\n/-- Numerator action of the tent map on fractions with denominator N. -/\ndef marcusTentNumerator (N k : ℕ) : ℕ :=\n  if 2 * k ≤ N then 2 * k else 2 * N - 2 * k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    IsLeast {m : ℕ | 0 < m ∧ (2 ^ m ≡ 1 [MOD 2 * n + 1] ∨\n      2 ^ m ≡ 2 * n [MOD 2 * n + 1])}\n      (Function.minimalPeriod (marcusTentNumerator (2 * n + 1)) 2)\n",
+    "state": "preparing",
+    "target_digest": "c28edac2437e6ee90ac899c6f01ce4258d064d073f0d3a67733d9fec48c2e0e8"
+  },
+  "target_id": "proposition"
+}

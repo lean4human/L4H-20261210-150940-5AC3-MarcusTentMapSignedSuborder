@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence offset starts at zero. At n = 0 the proposed real seed would be 2, outside the stated interval. The first admitted index is n = 1.",
+      "clause": "positive-index-and-seed",
+      "conclusion": "The same distinguished starting point occurs in Function.minimalPeriod, so the assertion concerns the orbit from the seed itself.",
+      "definitions": "The denominator 2 * n + 1 is fixed for each n. Dividing the initial natural numerator 2 by that denominator produces the point 2/(2n+1).",
+      "dependencies": "This correspondence uses natural arithmetic and division by the positive denominator for the real interval model. There is no external hypothesis on the seed.",
+      "hypotheses": "Positivity of n gives an odd denominator at least 3 and places the initial point strictly between zero and one. No primality or further hypothesis is used.",
+      "nonvacuity": "At n = 1 the denominator is 3 and the admissible seed 2/3 is fixed by the tent map, with least positive period 1.",
+      "quantifiers": "The target quantifies over every natural number n and then requires 0 < n, which is exactly the set of positive integer indices in the frozen statement.",
+      "scope_and_credit": "Marcus supplies the tent-map seed in the 2025 OEIS comment. The positive-index restriction is explicit in the frozen manuscript and respects the domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At numerators zero and N the resulting numerator is zero. The branch equality 2k = N is impossible for the odd denominators of this target.",
+      "clause": "invariant-numerator-model",
+      "conclusion": "The injective map k ↦ k/N intertwines the updates on the invariant numerator interval. It therefore preserves all returns to the respective seeds.",
+      "definitions": "The two Lean branch expressions are 2 * k and 2 * N - 2 * k, selected by the test 2 * k ≤ N. Dividing by N gives the two branches of the real tent map.",
+      "dependencies": "The model bridge is verified from the branch formulas and injectivity of division by a fixed positive number. The formal proposition uses the natural numerator map.",
+      "hypotheses": "For 0 ≤ k ≤ N and N > 0 the subtraction in the second branch agrees with ordinary subtraction. In either branch the resulting numerator belongs to the same interval.",
+      "nonvacuity": "The invariant interval contains 2 for every admitted n, and remains valid at every iterate from that seed.",
+      "quantifiers": "The manuscript identity concerns every integer numerator k between 0 and N, for the fixed positive odd denominator belonging to the chosen n.",
+      "scope_and_credit": "The absolute-value real map is the one in the Marcus comment. The two natural-number branches express the formalization used by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is excluded even though its power gives residue one. At n = 1 the exponent one is admitted through the negative sign.",
+      "clause": "signed-suborder",
+      "conclusion": "IsLeast requires the candidate period to belong to this positive signed congruence set and to be at most each of its elements.",
+      "definitions": "The disjunction is natural modular congruence to 1 or 2*n modulo 2*n+1. Since 2*n = N-1, the second residue represents minus one.",
+      "dependencies": "The definition uses Nat.ModEq and order on the natural numbers. The two signs come from the OEIS sequence definition.",
+      "hypotheses": "The modulus is odd and at least 3, so 2 is a unit. Neither the congruence nor the leastness condition requires the modulus to be prime.",
+      "nonvacuity": "For N odd and at least 3, the finite group of units gives a positive power of 2 with residue one, so the signed congruence set has a member.",
+      "quantifiers": "The set in the target ranges over all natural exponents m with 0 < m, for each fixed positive n.",
+      "scope_and_credit": "The A003558 NAME field provides the signed suborder. Marcus conjectures the orbit interpretation, with the two signs already part of the sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity condition prevents a zero minimal-period value from satisfying the claim, and n = 1 is included with least positive period one.",
+      "clause": "least-positive-period",
+      "conclusion": "Membership gives both positivity and a signed congruence for the numerator minimal period. The lower-bound condition identifies it with the least positive exponent, in the proof direction.",
+      "definitions": "Function.minimalPeriod is applied to the numerator map at 2. IsLeast compares this value to the set of positive exponents specified by the source definition.",
+      "dependencies": "The target uses Mathlib natural congruence and minimal-period definitions. The fixed complete Trureturing theorem uses the same map body and the same leastness assertion.",
+      "hypotheses": "The orbit starts at 2 in the invariant numerator interval for N = 2*n+1. Scaling by N transfers return times to the source tent map.",
+      "nonvacuity": "The modular set is nonempty for all positive indices, and n = 1 exhibits the claimed correspondence at an admissible seed.",
+      "quantifiers": "The theorem asserts the least-return identification for every positive n, with comparison against every positive signed modular exponent.",
+      "scope_and_credit": "Marcus proposed precisely this tent-map orbit assertion. The fixed Trureturing declaration proves it for every admitted index. Other A003558 comments have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51cb92433283f72616a75ea636aea704cf0de6c1252620d15c6b8df8c1340d8a",
+  "repository": "lean4human/L4H-20261210-150940-5AC3-MarcusTentMapSignedSuborder",
+  "reviewer_operation": "site-review-az8_EdywVl-CYRSHEENv5JgRKZV4tbcSoWRBG-Gmy6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions record all parts of the Marcus assertion when read with the A003558 NAME and OFFSET. The four clauses account for the universal positive index and seed, the invariant numerator representation, the positive signed modular exponent, and least-period equality. Division by the positive odd denominator preserves the sets of return times. The zero index is excluded by the interval domain. The proof citation covers the whole frozen proposition.",
+  "source_digest": "1b599f3e6849573368e6009e82c179278e023e5906593b5e0e2400d04f75c4c9",
+  "target_id": "proposition"
+}
